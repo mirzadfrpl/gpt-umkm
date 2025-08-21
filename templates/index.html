@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KreatifKata AI - Dual Mode</title>
+    <style>
+        /* ========================================= */
+        /* ==     TEMA SANTAI DENGAN DUAL MODE    == */
+        /* ========================================= */
+
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+        /* --- Variabel untuk LIGHT MODE (Default) --- */
+        :root {
+            --bg-color: #f8f9fa;
+            --surface-color: #ffffff;
+            --primary-text: #212529;
+            --secondary-text: #6c757d;
+            --border-color: #dee2e6;
+            --accent-color: #007bff;
+            --accent-hover: #0056b3;
+            --shadow-color: rgba(0, 0, 0, 0.05);
+            --card-bg-color: #f8f9fa;
+            --card-border-color: #e9ecef;
+        }
+
+        /* --- Variabel untuk DARK MODE --- */
+        body.dark-theme {
+            --bg-color: #121212;
+            --surface-color: #1e1e1e;
+            --primary-text: #e0e0e0;
+            --secondary-text: #8e8e93;
+            --border-color: #38383a;
+            --accent-color: #0A84FF;
+            --accent-hover: #0060f0;
+            --shadow-color: rgba(0, 0, 0, 0.2);
+            --card-bg-color: #2c2c2e;
+            --card-border-color: #38383a;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            background-color: var(--bg-color);
+            color: var(--primary-text);
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background-color: var(--surface-color);
+            border-radius: 12px;
+            padding: 30px 40px;
+            box-shadow: 0 4px 12px var(--shadow-color);
+        }
+
+        .header-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-weight: 600;
+            font-size: 2em;
+            margin: 0;
+            color: var(--primary-text);
+        }
+        
+        h1 span { opacity: 0.6; font-weight: 400; }
+
+        /* --- Styling untuk Tombol Theme Switcher --- */
+        .theme-switcher { position: relative; }
+        .theme-toggle { opacity: 0; position: absolute; }
+        .theme-toggle-label {
+            width: 50px; height: 26px;
+            background-color: var(--border-color);
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 5px;
+            position: relative;
+        }
+        .theme-toggle-label .ball {
+            width: 20px; height: 20px;
+            background-color: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 3px; left: 3px;
+            transition: transform 0.2s linear;
+        }
+        .theme-toggle:checked + .theme-toggle-label {
+             background-color: var(--accent-color);
+        }
+        .theme-toggle:checked + .theme-toggle-label .ball {
+            transform: translateX(24px);
+        }
+
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--secondary-text); font-size: 0.9em; }
+
+        input[type="text"], textarea, select {
+            width: 100%; padding: 12px 14px;
+            font-size: 16px; font-family: 'Poppins', sans-serif;
+            color: var(--primary-text); background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+        
+        input[type="text"]::placeholder, textarea::placeholder { color: var(--secondary-text); opacity: 0.7; }
+        input[type="text"]:focus, textarea:focus, select:focus {
+            outline: none; border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+        }
+        body.dark-theme input[type="text"]:focus,
+        body.dark-theme textarea:focus,
+        body.dark-theme select:focus {
+            box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.25);
+        }
+
+        textarea { resize: vertical; min-height: 100px; }
+
+        .magic-button {
+            width: 100%; padding: 15px;
+            font-size: 16px; font-weight: 600;
+            color: white; background: var(--accent-color);
+            border: none; border-radius: 8px; cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+        .magic-button:hover { background: var(--accent-hover); transform: translateY(-2px); }
+        .magic-button:disabled { background-color: var(--secondary-text); opacity: 0.6; cursor: not-allowed; transform: none; }
+
+        #hasil-caption { margin-top: 30px; border-top: 1px solid var(--border-color); padding-top: 30px; }
+        .hidden { display: none; }
+
+        .caption-card {
+            background: var(--card-bg-color);
+            border: 1px solid var(--card-border-color);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .caption-card p { margin: 0; padding-right: 90px; line-height: 1.7; color: var(--primary-text); white-space: pre-wrap; }
+
+        .copy-button {
+            position: absolute; top: 50%; right: 20px;
+            transform: translateY(-50%);
+            background-color: var(--surface-color); color: var(--accent-color);
+            border: 1px solid var(--accent-color); border-radius: 6px;
+            padding: 8px 12px; cursor: pointer;
+            font-weight: 500; font-size: 14px;
+            transition: all 0.2s;
+        }
+        .copy-button:hover { background-color: var(--accent-color); color: white; }
+        
+        .watermark { text-align: center; margin-top: 40px; color: var(--secondary-text); font-size: 0.8em; }
+        .watermark a { color: var(--accent-color); text-decoration: none; font-weight: 500; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header-wrapper">
+            <h1>KreatifKata <span>AI</span></h1>
+            <div class="theme-switcher">
+                <input type="checkbox" id="theme-toggle" class="theme-toggle">
+                <label for="theme-toggle" class="theme-toggle-label">
+                    <span class="ball"></span>
+                </label>
+            </div>
+        </div>
+        
+        <form id="caption-form">
+            <div class="form-group">
+                <label for="nama-produk">Nama Produk</label>
+                <input type="text" id="nama-produk" placeholder="Contoh: Kopi Susu Gula Aren" required>
+            </div>
+            <div class="form-group">
+                <label for="deskripsi">Deskripsi Singkat Produk</label>
+                <textarea id="deskripsi" placeholder="Contoh: Perpaduan kopi robusta, susu segar, dan manisnya gula aren asli." required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="platform">Platform Media Sosial</label>
+                <select id="platform">
+                    <option value="Instagram">Instagram</option>
+                    <option value="Facebook">Facebook</option>
+                    <option value="TikTok">TikTok</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="gaya-bahasa">Gaya Bahasa / Tone</label>
+                <select id="gaya-bahasa">
+                    <option value="Santai & Gaul">Santai & Gaul</option>
+                    <option value="Profesional">Profesional</option>
+                    <option value="Lucu">Lucu</option>
+                    <option value="Menggugah Emosi">Menggugah Emosi</option>
+                </select>
+            </div>
+            <button type="submit" class="magic-button" id="submit-button">Buat Caption Sekarang!</button>
+        </form>
+
+        <div id="hasil-caption" class="hidden">
+            </div>
+    </div>
+
+    <div class="watermark">
+        Made by <a href="https://github.com/mirzadanish" target="_blank">Mirza</a>
+    </div>
+
+    <script>
+        // --- LOGIKA UNTUK THEME SWITCHER ---
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                body.classList.add('dark-theme');
+                themeToggle.checked = true;
+            } else {
+                body.classList.remove('dark-theme');
+                themeToggle.checked = false;
+            }
+        }
+
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        applyTheme(savedTheme);
+
+        themeToggle.addEventListener('change', () => {
+            const newTheme = themeToggle.checked ? 'dark' : 'light';
+            localStorage.setItem('theme', newTheme);
+            applyTheme(newTheme);
+        });
+
+
+        // --- LOGIKA UNTUK FORM CAPTION (TIDAK BERUBAH) ---
+        const form = document.getElementById('caption-form');
+        const submitButton = document.getElementById('submit-button');
+        const hasilContainer = document.getElementById('hasil-caption');
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const namaProduk = document.getElementById('nama-produk').value;
+            const deskripsi = document.getElementById('deskripsi').value;
+            const platform = document.getElementById('platform').value;
+            const gayaBahasa = document.getElementById('gaya-bahasa').value;
+
+            submitButton.disabled = true;
+            submitButton.textContent = 'Membuat...';
+            hasilContainer.innerHTML = '';
+            hasilContainer.classList.add('hidden');
+            
+            const backendUrl = '/generate-caption';
+
+            try {
+                const response = await fetch(backendUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        nama_produk: namaProduk,
+                        deskripsi: deskripsi,
+                        platform: platform,
+                        gaya_bahasa: gayaBahasa
+                    }),
+                });
+                const data = await response.json();
+                if (data.success) {
+                    hasilContainer.innerHTML = '';
+                    displayCaptions(data.captions);
+                    hasilContainer.classList.remove('hidden');
+                } else {
+                    displayError('Oops! Terjadi kesalahan: ' + data.error);
+                }
+            } catch (error) {
+                displayError('Koneksi Gagal. Pastikan server backend sudah berjalan.');
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = 'Buat Caption Sekarang!';
+            }
+        });
+        
+        function displayError(message) {
+             hasilContainer.innerHTML = '';
+             const errorCard = document.createElement('div');
+             errorCard.className = 'caption-card';
+             const errorText = document.createElement('p');
+             errorText.innerText = message;
+             errorCard.appendChild(errorText);
+             hasilContainer.appendChild(errorCard);
+             hasilContainer.classList.remove('hidden');
+        }
+
+        function displayCaptions(text) {
+            const captions = text.split(/\d\.\s/).filter(caption => caption.trim() !== '');
+            captions.forEach(captionText => {
+                const fullText = captionText.trim();
+                const card = document.createElement('div');
+                card.className = 'caption-card';
+                const textElement = document.createElement('p');
+                textElement.innerText = fullText;
+                const copyButton = document.createElement('button');
+                copyButton.className = 'copy-button';
+                copyButton.innerText = 'Salin';
+                copyButton.addEventListener('click', () => {
+                    navigator.clipboard.writeText(fullText).then(() => {
+                        copyButton.innerText = 'Tersalin!';
+                        setTimeout(() => { copyButton.innerText = 'Salin'; }, 2000);
+                    });
+                });
+                card.appendChild(textElement);
+                card.appendChild(copyButton);
+                hasilContainer.appendChild(card);
+            });
+        }
+    </script>
+
+</body>
+</html>

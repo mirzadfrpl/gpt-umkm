@@ -1,0 +1,25 @@
+# Framework utama untuk web
+Flask==3.0.3
+
+# Untuk mengizinkan koneksi dari frontend (CORS)
+Flask-Cors==4.0.1
+
+# Library untuk server produksi (deployment)
+gunicorn==22.0.0
+
+# Library untuk terhubung ke Google Gemini AI
+google-generativeai==0.7.1
+
+# Library-library lain yang merupakan dependensi (ter-install otomatis)
+# Anda mungkin akan melihat beberapa di antaranya di file Anda
+blinker==1.8.2
+certifi==2024.7.4
+charset-normalizer==3.3.2
+click==8.1.7
+itsdangerous==2.2.0
+Jinja2==3.1.4
+MarkupSafe==2.1.5
+requests==2.32.3
+urllib3==2.2.2
+Werkzeug==3.0.3
+# dan beberapa lainnya...
